@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+WORKDIR /srv
+
+# Playwright's bundled Node.js needs libatomic, which the slim image lacks.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libatomic1 \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+RUN playwright install --with-deps chromium
+
+COPY . .
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
