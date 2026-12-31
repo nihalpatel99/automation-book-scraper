@@ -1,4 +1,6 @@
-# Travel Advice Change Monitor
+# Travel Advice Change Monitor (Formerly Book Automation Scraper)
+
+n8n workflows recording: https://drive.google.com/file/d/1xoO3XjETed3dJSw9YHd6VCaC7zuEGD45/view?usp=sharing
 
 A scheduled pipeline that scrapes GOV.UK foreign travel advice for 226 countries and territories, loads only the differences into PostgreSQL, and sends a Telegram alert when a run fails.
 
